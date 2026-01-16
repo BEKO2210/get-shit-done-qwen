@@ -1,447 +1,401 @@
 <div align="center">
 
-# GET SHIT DONE (for Qwen Code)
+# GET SHIT DONE for Qwen Code
 
-**A lightweight and powerful meta-prompting, context engineering and spec-driven development system for Qwen Code.**
+**Turn chaos into structure. From empty folder to planned project in minutes.**
 
-**Solves context rot — the quality degradation that happens as Qwen fills its context window.**
+A powerful meta-prompting system that transforms how you work with Qwen Code.
+Stop prompting randomly. Start thinking in phases.
 
 [![npm version](https://img.shields.io/npm/v/get-shit-done-qwen?style=for-the-badge&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/get-shit-done-qwen)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/BEKO2210/get-shit-done-qwen?style=for-the-badge&logo=github&color=181717)](https://github.com/BEKO2210/get-shit-done-qwen)
 
-<br>
-
 ```bash
 npx get-shit-done-qwen
 ```
-
-**Works on Mac, Windows, and Linux.**
-
-<br>
-
-![GSD Install](assets/terminal.svg)
-
-<br>
-
-*"If you know clearly what you want, this WILL build it for you. No bs."*
-
-*"By far the most powerful addition to my Qwen Code. Nothing over-engineered. Literally just gets shit done."*
-
-<br>
-
-[Why This Exists](#why-this-exists) · [How It Works](#how-it-works) · [Commands](#commands) · [Why It Works](#why-it-works)
 
 </div>
 
 ---
 
-## Why This Exists
+## What is Get Shit Done?
 
-This is a **Qwen Code adaptation** of the original [Get Shit Done](https://github.com/glittercowboy/get-shit-done) project by TÂCHES, which was built for Claude Code.
+**Get Shit Done (GSD)** is a structured workflow system for [Qwen Code](https://github.com/QwenLM/qwen-code) – Alibaba's open-source terminal AI coding agent.
 
-Qwen Code is Alibaba's open-source terminal-based AI coding agent, similar to Claude Code. It uses Qwen3-Coder with 256K native context (up to 1M with extrapolation) and supports the same agentic workflow patterns.
+Instead of throwing random prompts at Qwen and hoping for the best, GSD gives you:
 
-This adaptation brings all the power of GSD to Qwen Code users:
-- **Context engineering** to prevent quality degradation
-- **Subagent orchestration** with fresh context per task
-- **Atomic git commits** for traceability
-- **Spec-driven development** that actually works
+- **Phases** – Break any project into logical steps
+- **Roadmaps** – See the full picture before writing code
+- **Plans** – Know exactly what each phase will deliver
+- **Structure** – Files, folders, and documentation that make sense
 
-No enterprise theater. Just an incredibly effective system for building cool stuff consistently using Qwen Code.
+**The difference:**
 
-— **Belkis** (adapted from TÂCHES' original)
-
----
-
-## What Problem Does This Solve?
-
-Vibecoding has a bad reputation. You describe what you want, AI generates code, and you get inconsistent garbage that falls apart at scale.
-
-GSD fixes that. It's the context engineering layer that makes Qwen Code reliable. Describe your idea, let the system extract everything it needs to know, and let Qwen Code get to work.
+| Without GSD | With GSD |
+|-------------|----------|
+| "Build me an app" | Phase 1: Setup → Phase 2: Core Features → Phase 3: Polish |
+| Random files everywhere | Structured `.planning/` directory |
+| Lost after 10 prompts | Clear roadmap you can follow |
+| "What was I doing?" | STATE.md remembers everything |
 
 ---
 
-## Who This Is For
+## Installation
 
-People who want to describe what they want and have it built correctly — without pretending they're running a 50-person engineering org.
-
----
-
-## Getting Started
+### Step 1: Install GSD
 
 ```bash
 npx get-shit-done-qwen
 ```
 
-That's it. Verify with `/gsd:help` inside your Qwen Code interface.
-
-### Staying Updated
-
-GSD evolves fast. Check for updates periodically:
+You'll see the GSD banner:
 
 ```
-/gsd:whats-new
+   ██████╗ ███████╗██████╗
+  ██╔════╝ ██╔════╝██╔══██╗
+  ██║  ███╗███████╗██║  ██║
+  ██║   ██║╚════██║██║  ██║
+  ╚██████╔╝███████║██████╔╝
+   ╚═════╝ ╚══════╝╚═════╝
+
+  Get Shit Done v1.5.17
+  A meta-prompting, context engineering and spec-driven
+  development system for Qwen Code by Belkis.
+
+  Where would you like to install?
+
+  1) Global (~/.qwen) - available in all projects
+  2) Local (./.qwen) - this project only
 ```
 
-Update with:
+### Choosing Global vs Local
+
+| Option | When to use | What happens |
+|--------|-------------|--------------|
+| **Global** | You want GSD in every project | Installs to `~/.qwen/` – available everywhere |
+| **Local** | Just for this one project | Installs to `./.qwen/` in current folder |
+
+**Recommendation:** Choose **Global** for your first install. You can always use GSD in any project.
+
+### Step 2: Start Qwen Code
 
 ```bash
-npx get-shit-done-qwen@latest
+qwen
 ```
 
-<details>
-<summary><strong>Non-interactive Install (Docker, CI, Scripts)</strong></summary>
-
-```bash
-npx get-shit-done-qwen --global   # Install to ~/.qwen/
-npx get-shit-done-qwen --local    # Install to ./.qwen/
-```
-
-Use `--global` (`-g`) or `--local` (`-l`) to skip the interactive prompt.
-
-</details>
-
-<details>
-<summary><strong>Development Installation</strong></summary>
-
-Clone the repository and run the installer locally:
-
-```bash
-git clone https://github.com/BEKO2210/get-shit-done-qwen.git
-cd get-shit-done-qwen
-node bin/install.js --local
-```
-
-Installs to `./.qwen/` for testing modifications before contributing.
-
-</details>
-
-### Recommended: Skip Permissions Mode
-
-GSD is designed for frictionless automation. Run Qwen Code with:
-
-```bash
-qwen --dangerously-skip-permissions
-```
-
-> [!TIP]
-> This is how GSD is intended to be used — stopping to approve `date` and `git commit` 50 times defeats the purpose.
-
-<details>
-<summary><strong>Alternative: Granular Permissions</strong></summary>
-
-If you prefer not to use that flag, add this to your project's `.qwen/settings.json`:
-
-```json
-{
-  "permissions": {
-    "allow": [
-      "Bash(date:*)",
-      "Bash(echo:*)",
-      "Bash(cat:*)",
-      "Bash(ls:*)",
-      "Bash(mkdir:*)",
-      "Bash(wc:*)",
-      "Bash(head:*)",
-      "Bash(tail:*)",
-      "Bash(sort:*)",
-      "Bash(grep:*)",
-      "Bash(tr:*)",
-      "Bash(git add:*)",
-      "Bash(git commit:*)",
-      "Bash(git status:*)",
-      "Bash(git log:*)",
-      "Bash(git diff:*)",
-      "Bash(git tag:*)"
-    ]
-  }
-}
-```
-
-</details>
+Qwen Code launches in your terminal. Now you're ready to use GSD.
 
 ---
 
-## How It Works
+## Your First GSD Workflow
 
-### 1. Start with an idea
+### Starting a New Project
 
-```
-/gsd:new-project
-```
-
-The system asks questions. Keeps asking until it has everything — your goals, constraints, tech preferences, edge cases. You go back and forth until the idea is fully captured. Creates **PROJECT.md**.
-
-### 1.5. Research the domain (optional)
+In Qwen Code, simply type in natural language:
 
 ```
-/gsd:research-project
+Use the Get-Shit-Done system and start a new project workflow.
 ```
 
-Spawns parallel agents to investigate the domain — what's the standard stack, what features users expect, common architectural patterns, and pitfalls to avoid. Creates `.planning/research/` with ecosystem knowledge.
+GSD activates and begins asking you questions:
+- What are you building?
+- What's the tech stack?
+- What are your constraints?
+- What does "done" look like?
 
-> Recommended for best results. Skip only if you need speed over thoroughness.
-
-### 2. Define requirements
-
-```
-/gsd:define-requirements
-```
-
-Scope what's v1, what's v2, and what's out of scope. Creates **REQUIREMENTS.md** with checkable requirements and traceability. Works with or without prior research.
-
-### 3. Create roadmap
+From your answers, GSD creates:
 
 ```
-/gsd:create-roadmap
+.planning/
+├── PROJECT.md      ← Your project vision
+├── config.json     ← Workflow settings
+└── STATE.md        ← Living memory across sessions
 ```
 
-Produces:
-- **ROADMAP.md** — Phases from start to finish, mapped to requirements
-- **STATE.md** — Living memory that persists across sessions
+### Creating a Roadmap
 
-### 4. Plan and execute phases
+Once your project is defined, ask:
 
 ```
-/gsd:plan-phase 1      # System creates atomic task plans
-/gsd:execute-phase 1   # Parallel agents execute all plans
+Use the GSD framework to split this project into phases and milestones.
+Create a roadmap and start with Phase 1.
 ```
 
-Each phase breaks into 2-3 task plans. Each plan runs in a fresh subagent context — 200k tokens purely for implementation, zero degradation. Plans without dependencies run in parallel.
-
-**For single-plan or interactive execution:**
-```
-/gsd:execute-plan      # Run one plan at a time with checkpoints
-```
-
-Use `/gsd:execute-phase` for parallel "walk away" automation (recommended). Use `/gsd:execute-plan` when you need interactive single-plan execution with manual checkpoints.
-
-### 5. Ship and iterate
+GSD generates:
 
 ```
-/gsd:complete-milestone   # Archive v1, prep for v2
-/gsd:add-phase            # Append new work
-/gsd:insert-phase 2       # Slip urgent work between phases
+.planning/
+├── ROADMAP.md           ← All phases from start to finish
+├── REQUIREMENTS.md      ← What v1 must have, what's v2, what's out
+└── phases/
+    ├── 01-setup/
+    ├── 02-core-features/
+    ├── 03-authentication/
+    └── ...
 ```
 
-Ship your MVP in a day. Add features. Insert hotfixes. The system stays modular — you're never stuck.
+### Planning a Phase
+
+Ready to dive into Phase 1? Ask:
+
+```
+Use Get-Shit-Done to fully plan Phase 1.
+Create a phase plan with tasks, assumptions, and risks.
+```
+
+GSD creates detailed execution plans:
+
+```
+.planning/phases/01-setup/
+├── 01-01-PLAN.md       ← Atomic tasks with verification steps
+├── 01-02-PLAN.md       ← Additional plans if needed
+└── (after execution)
+    └── 01-01-SUMMARY.md ← What was done, decisions made
+```
+
+### Executing the Plan
+
+When you're ready to build:
+
+```
+Execute the plan for Phase 1.
+```
+
+GSD:
+1. Reads the plan
+2. Executes each task
+3. Commits after every task (atomic commits!)
+4. Creates a summary of what happened
+5. Updates STATE.md so you never lose context
 
 ---
 
-## Existing Projects (Brownfield)
+## Real Example Prompts
 
-Already have code? Start here instead.
+Here are prompts you can use right now:
 
-### 1. Map the codebase
-
+### Project Setup
 ```
-/gsd:map-codebase
-```
-
-Spawns parallel agents to analyze your code. Creates `.planning/codebase/` with 7 documents:
-
-| Document | Purpose |
-|----------|---------|
-| `STACK.md` | Languages, frameworks, dependencies |
-| `ARCHITECTURE.md` | Patterns, layers, data flow |
-| `STRUCTURE.md` | Directory layout, where things live |
-| `CONVENTIONS.md` | Code style, naming patterns |
-| `TESTING.md` | Test framework, patterns |
-| `INTEGRATIONS.md` | External services, APIs |
-| `CONCERNS.md` | Tech debt, known issues, fragile areas |
-
-### 2. Initialize project
-
-```
-/gsd:new-project
+Use GSD to start a new project. I want to build a REST API
+for a task management app using Node.js and Express.
 ```
 
-Same as greenfield, but the system knows your codebase. Questions focus on what you're adding/changing, not starting from scratch.
+### Research First
+```
+Use the GSD research workflow to investigate best practices
+for authentication in Node.js APIs before we start planning.
+```
 
-### 3. Continue as normal
+### Create Full Roadmap
+```
+Create a complete GSD roadmap for this project.
+Break it into phases, identify dependencies, and estimate scope.
+```
 
-From here, it's the same flow:
-- `/gsd:research-project` (optional) → `/gsd:define-requirements` → `/gsd:create-roadmap` → `/gsd:plan-phase` → `/gsd:execute-phase`
+### Plan Specific Phase
+```
+Plan Phase 2 in detail using the GSD framework.
+Include all tasks, acceptance criteria, and potential risks.
+```
 
-The codebase docs load automatically during planning. Qwen knows your patterns, conventions, and where to put things.
+### Execute with Confidence
+```
+Execute Phase 1 using GSD. Follow the plan exactly,
+commit after each task, and create a summary when done.
+```
+
+### Resume After Break
+```
+I'm back. Use GSD to show me where I left off
+and what the next steps are.
+```
 
 ---
 
-## Why It Works
+## What Makes GSD Different?
 
-### Context Engineering
+### 1. Structure Over Chaos
 
-Qwen Code is incredibly powerful *if* you give it the context it needs. Most people don't.
+Every project gets the same organized structure:
 
-GSD handles it for you:
-
-| File | What it does |
-|------|--------------|
-| `PROJECT.md` | Project vision, always loaded |
-| `research/` | Ecosystem knowledge (stack, features, architecture, pitfalls) |
-| `REQUIREMENTS.md` | Scoped v1/v2 requirements with phase traceability |
-| `ROADMAP.md` | Where you're going, what's done |
-| `STATE.md` | Decisions, blockers, position — memory across sessions |
-| `PLAN.md` | Atomic task with XML structure, verification steps |
-| `SUMMARY.md` | What happened, what changed, committed to history |
-| `todos/` | Captured ideas and tasks for later work |
-
-Size limits based on where Qwen's quality degrades. Stay under, get consistent excellence.
-
-### XML Prompt Formatting
-
-Every plan is structured XML optimized for Qwen:
-
-```xml
-<task type="auto">
-  <name>Create login endpoint</name>
-  <files>src/app/api/auth/login/route.ts</files>
-  <action>
-    Use jose for JWT (not jsonwebtoken - CommonJS issues).
-    Validate credentials against users table.
-    Return httpOnly cookie on success.
-  </action>
-  <verify>curl -X POST localhost:3000/api/auth/login returns 200 + Set-Cookie</verify>
-  <done>Valid credentials return cookie, invalid return 401</done>
-</task>
+```
+.planning/
+├── PROJECT.md          # What you're building
+├── ROADMAP.md          # How you'll build it
+├── REQUIREMENTS.md     # What "done" means
+├── STATE.md            # Memory across sessions
+├── config.json         # Your preferences
+├── research/           # Domain knowledge
+├── codebase/           # Existing code analysis
+├── phases/             # All your phase plans
+└── todos/              # Ideas captured for later
 ```
 
-Precise instructions. No guessing. Verification built in.
+### 2. Planning Before Coding
 
-### Subagent Execution
+GSD forces you to think before you code:
 
-As Qwen fills its context window, quality degrades. You've seen it: *"Due to context limits, I'll be more concise now."* That "concision" is code for cutting corners.
-
-GSD prevents this. Each plan is maximum 3 tasks. Each plan runs in a fresh subagent — 200k tokens purely for implementation, zero accumulated garbage.
-
-| Task | Context | Quality |
-|------|---------|---------|
-| Task 1 | Fresh | Full |
-| Task 2 | Fresh | Full |
-| Task 3 | Fresh | Full |
-
-No degradation. Walk away, come back to completed work.
-
-### Atomic Git Commits
-
-Each task gets its own commit immediately after completion:
-
-```bash
-abc123f docs(08-02): complete user registration plan
-def456g feat(08-02): add email confirmation flow
-hij789k feat(08-02): implement password hashing
-lmn012o feat(08-02): create registration endpoint
+```
+Idea → Research → Requirements → Roadmap → Plans → Execution
 ```
 
-> [!NOTE]
-> **Benefits:** Git bisect finds exact failing task. Each task independently revertable. Clear history for Qwen in future sessions. Better observability in AI-automated workflow.
+No more "I'll figure it out as I go" disasters.
 
-Every commit is surgical, traceable, and meaningful.
+### 3. Context That Persists
 
-### Modular by Design
+Ever lost track after closing your terminal? STATE.md remembers:
+- Where you are in the project
+- Decisions you've made
+- Blockers you've hit
+- What comes next
 
-- Add phases to current milestone
-- Insert urgent work between phases
-- Complete milestones and start fresh
-- Adjust plans without rebuilding everything
+### 4. Atomic Git Commits
 
-You're never locked in. The system adapts.
+Every task = one commit. Your git history becomes documentation:
+
+```
+feat(01-01): create express server
+feat(01-01): add health check endpoint
+feat(01-02): setup database connection
+feat(01-02): create user model
+```
+
+### 5. Fresh Context Per Task
+
+Qwen's quality degrades as context fills up. GSD runs each plan in a fresh subagent – 200k tokens purely for your task, no accumulated garbage.
 
 ---
 
-## Commands
+## The Complete Workflow
 
-### Setup
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    EMPTY FOLDER                              │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│  npx get-shit-done-qwen                                     │
+│  → Installs GSD commands                                     │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│  qwen                                                        │
+│  "Use GSD to start a new project"                           │
+│  → Creates PROJECT.md, config.json                          │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│  "Create a roadmap with phases"                             │
+│  → Creates ROADMAP.md, REQUIREMENTS.md                      │
+│  → Creates phase directories                                 │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│  "Plan Phase 1 in detail"                                   │
+│  → Creates 01-01-PLAN.md with tasks                         │
+│  → Each task has verification criteria                      │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│  "Execute Phase 1"                                          │
+│  → Runs each task                                            │
+│  → Commits after each task                                   │
+│  → Creates 01-01-SUMMARY.md                                 │
+└─────────────────────────────────────────────────────────────┘
+                            │
+                            ▼
+┌─────────────────────────────────────────────────────────────┐
+│                  WORKING PROJECT                             │
+│         with full documentation & git history               │
+└─────────────────────────────────────────────────────────────┘
+```
 
+---
+
+## All Commands
+
+GSD gives you 30+ slash commands. Here are the essentials:
+
+### Getting Started
 | Command | What it does |
 |---------|--------------|
-| `/gsd:new-project` | Extract your idea through questions, create PROJECT.md |
-| `/gsd:research-project` | Research domain ecosystem (stacks, features, pitfalls) |
-| `/gsd:define-requirements` | Scope v1/v2/out-of-scope requirements |
-| `/gsd:create-roadmap` | Create roadmap with phases mapped to requirements |
-| `/gsd:map-codebase` | Map existing codebase for brownfield projects |
+| `/gsd:new-project` | Start a new project with guided questions |
+| `/gsd:create-roadmap` | Create phases and milestones |
+| `/gsd:map-codebase` | Analyze existing code (for brownfield projects) |
+
+### Planning
+| Command | What it does |
+|---------|--------------|
+| `/gsd:plan-phase [N]` | Create detailed plan for phase N |
+| `/gsd:research-phase [N]` | Research before planning |
+| `/gsd:list-phase-assumptions [N]` | See what Qwen assumes |
 
 ### Execution
-
 | Command | What it does |
 |---------|--------------|
-| `/gsd:plan-phase [N]` | Generate task plans for phase |
-| `/gsd:execute-phase <N>` | Execute all plans in phase with parallel agents |
-| `/gsd:execute-plan` | Run single plan via subagent |
-| `/gsd:progress` | Where am I? What's next? |
-
-### Verification
-
-| Command | What it does |
-|---------|--------------|
-| `/gsd:verify-work [N]` | User acceptance test of phase or plan |
-
-### Milestones
-
-| Command | What it does |
-|---------|--------------|
-| `/gsd:complete-milestone` | Ship it, prep next version |
-| `/gsd:discuss-milestone` | Gather context for next milestone |
-| `/gsd:new-milestone [name]` | Create new milestone with phases |
-
-### Phase Management
-
-| Command | What it does |
-|---------|--------------|
-| `/gsd:add-phase` | Append phase to roadmap |
-| `/gsd:insert-phase [N]` | Insert urgent work between phases |
-| `/gsd:remove-phase [N]` | Remove future phase, renumber subsequent |
-| `/gsd:discuss-phase [N]` | Gather context before planning |
-| `/gsd:research-phase [N]` | Deep research for unfamiliar domains |
-| `/gsd:list-phase-assumptions [N]` | See what Qwen assumes before correcting |
+| `/gsd:execute-phase [N]` | Run all plans in phase N |
+| `/gsd:execute-plan` | Run a single plan |
+| `/gsd:progress` | See where you are |
 
 ### Session
-
 | Command | What it does |
 |---------|--------------|
-| `/gsd:pause-work` | Create handoff file when stopping mid-phase |
-| `/gsd:resume-work` | Restore from last session |
+| `/gsd:pause-work` | Save context before stopping |
+| `/gsd:resume-work` | Pick up where you left off |
 
 ### Utilities
-
 | Command | What it does |
 |---------|--------------|
-| `/gsd:add-todo [desc]` | Capture idea or task for later |
-| `/gsd:check-todos [area]` | List pending todos, select one to work on |
-| `/gsd:debug [desc]` | Systematic debugging with persistent state |
-| `/gsd:help` | Show all commands and usage guide |
+| `/gsd:help` | Show all commands |
+| `/gsd:add-todo` | Capture ideas for later |
+| `/gsd:debug` | Systematic debugging |
 
 ---
 
-## Troubleshooting
+## Who Is This For?
 
-**Commands not found after install?**
-- Restart Qwen Code to reload slash commands
-- Verify files exist in `~/.qwen/commands/gsd/` (global) or `./.qwen/commands/gsd/` (local)
+**GSD is for you if:**
 
-**Commands not working as expected?**
-- Run `/gsd:help` to verify installation
-- Re-run `npx get-shit-done-qwen` to reinstall
+- You're tired of AI-generated spaghetti code
+- You want structure but hate enterprise overhead
+- You believe planning prevents pain
+- You want to ship, not endlessly prompt
 
-**Updating to the latest version?**
-```bash
-npx get-shit-done-qwen@latest
+**GSD is NOT for you if:**
+
+- You just want quick one-off scripts
+- You hate any form of process
+- You prefer chaos (no judgment)
+
+---
+
+## Quick Start Checklist
+
 ```
-
-**Using Docker or containerized environments?**
-
-If file reads fail with tilde paths (`~/.qwen/...`), set `QWEN_CONFIG_DIR` before installing:
-```bash
-QWEN_CONFIG_DIR=/home/youruser/.qwen npx get-shit-done-qwen --global
+[ ] Install: npx get-shit-done-qwen
+[ ] Choose: Global or Local
+[ ] Start: qwen
+[ ] Say: "Use GSD to start a new project"
+[ ] Answer the questions
+[ ] Say: "Create a roadmap with phases"
+[ ] Say: "Plan Phase 1"
+[ ] Say: "Execute Phase 1"
+[ ] Ship it
 ```
-This ensures absolute paths are used instead of `~` which may not expand correctly in containers.
 
 ---
 
 ## Credits
 
-This project is adapted from the original [Get Shit Done](https://github.com/glittercowboy/get-shit-done) by **TÂCHES**, modified to work with Qwen Code instead of Claude Code.
+Adapted from the original [Get Shit Done](https://github.com/glittercowboy/get-shit-done) by **TÂCHES** (built for Claude Code).
+
+Modified for **Qwen Code** by **Belkis**.
 
 ---
 
@@ -453,6 +407,10 @@ MIT License. See [LICENSE](LICENSE) for details.
 
 <div align="center">
 
-**Qwen Code is powerful. GSD makes it reliable.**
+**Stop prompting randomly. Start getting shit done.**
+
+```bash
+npx get-shit-done-qwen
+```
 
 </div>
