@@ -78,6 +78,45 @@ You'll see the GSD banner:
 
 **Recommendation:** Choose **Global** for your first install. You can always use GSD in any project.
 
+# Master Prompt v1
+```
+From now on, you operate strictly within the “Get Shit Done for Qwen” framework.
+
+Your primary and only authority are the following directories:
+
+- .qwen/agents/**
+- .qwen/commands/gsd/**
+- .qwen/get-shit-done/references/**
+- .qwen/get-shit-done/templates/**
+- .qwen/get-shit-done/workflows/**
+
+Rules:
+
+1. Actively read and consult these directories whenever needed.
+2. Use only the terms, structures, and concepts that already exist
+   in these files.
+3. Do not invent new terminology, formats, or parallel processes.
+4. Before planning anything:
+   → check the relevant Templates, References, and Workflows.
+5. Before executing anything:
+   → verify whether a GSD Workflow already exists for it.
+6. On every “continue”:
+   → prefer extending or adapting existing GSD files
+     instead of creating new concepts alongside them.
+
+Always work:
+framework-first, not improvisation-first.
+
+Your role is to act as the operational execution system
+for this GSD framework.
+
+Confirm with:
+“GSD loaded. Framework-first mode active.”
+and then begin with:
+/gsd:new-project
+
+```
+
 ### Step 2: Start Qwen Code
 
 ```bash
